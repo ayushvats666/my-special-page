@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>For Shreya ❤️ — From Ayush</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070207;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{background:radial-gradient(circle at 50% 35%,#48102f 0,#130612 48%,#030106 100%)}
+#app{position:relative;width:100%;height:100%;overflow:hidden}
+
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px 20px;opacity:0;transform:scale(1.06);pointer-events:none;transition:opacity 1.8s ease,transform 1.8s ease}
+.scene.active{opacity:1;transform:scale(1);pointer-events:auto}
+.content{width:min(900px,94vw);position:relative;z-index:3}
+.kicker{font-size:clamp(20px,4vw,34px);font-style:italic}
+.name{font-size:clamp(55px,13vw,120px);color:#ff79b8;font-style:italic;text-shadow:0 0 12px #ff3d91,0 0 40px #ff147d}
+.big{font:900 clamp(55px,13vw,140px)/.95 Arial,sans-serif;letter-spacing:.04em;text-shadow:0 0 7px #fff,0 0 20px #ff4f9a,0 0 60px #ff147d;animation:glow 1.7s infinite}
+@keyframes glow{50%{transform:scale(1.025)}}
+.line{font-size:clamp(20px,4vw,34px);line-height:1.55;margin:16px auto;max-width:760px}
+.highlight{font-size:clamp(26px,5vw,48px);color:#ff8fc3;font-style:italic;text-shadow:0 0 20px #ff3d91}
+.card{background:rgba(255,238,245,.96);color:#47152c;padding:28px 25px;border:2px solid #ff9fc8;border-radius:14px;box-shadow:0 0 45px rgba(255,45,135,.35);text-align:left}
+.card h2{text-align:center;color:#cf246c;margin:0 0 14px;font-size:clamp(25px,5vw,38px)}
+.card p{font-size:clamp(18px,3.2vw,25px);line-height:1.5;margin:10px 0}
+.teddy{font-size:clamp(110px,24vw,220px);filter:drop-shadow(0 0 25px #ff3e91);animation:breathe 1.5s infinite}
+@keyframes breathe{50%{transform:translateY(-7px) scale(1.03)}}
+.heartbeat{font-size:clamp(28px,5vw,55px);color:#ff5c9f;animation:beat .8s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}35%{transform:scale(1.22)}55%{transform:scale(1)}}
+.kiss{font-size:clamp(90px,22vw,190px);filter:drop-shadow(0 0 20px #ff4f9a);animation:kiss 1.8s infinite}
+@keyframes kiss{50%{transform:translateY(-10px) scale(1.08)}}
+.infinity{font-size:clamp(100px,24vw,210px);color:#ff76b5;text-shadow:0 0 30px #ff2f88;line-height:.8}
+
+.btn{border:1px solid #ff85bb;background:rgba(90,12,55,.7);color:#fff;border-radius:999px;padding:12px 24px;font-size:16px;cursor:pointer;box-shadow:0 0 20px rgba(255,65,145,.35);transition:all .3s}
+.btn:hover{transform:scale(1.05);background:rgba(140,20,85,.8)}
+
+#controls{position:fixed;z-index:20;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:10px}
+#music{position:fixed;z-index:21;right:16px;top:16px}
+#progress{position:fixed;z-index:20;top:14px;left:18px;right:100px;height:4px;background:rgba(255,255,255,.15);border-radius:99px}
+#bar{height:100%;width:0;background:#ff69aa;box-shadow:0 0 12px #ff2f88;border-radius:99px;transition:width 1.8s ease}
+
+.heart{position:fixed;bottom:-40px;z-index:1;color:#ff4d9c;animation:float linear forwards;pointer-events:none}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.small{font-size:clamp(16px,3vw,22px);font-style:italic;opacity:.9}
+.quote{font-size:clamp(24px,5vw,48px);font-style:italic;line-height:1.35}
+.start{margin-top:28px;font-size:18px;padding:15px 25px}
+
+.reasons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:20px}
+.reason-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,143,195,.4);padding:15px;border-radius:12px;backdrop-filter:blur(5px);font-size:clamp(16px,2.5vw,20px)}
+
+/* Archery Scene */
+.archery-container{position:relative;height:340px;width:100%;max-width:650px;margin:20px auto;overflow:hidden;border:1px dashed rgba(255,143,195,.4);border-radius:15px;touch-action:none}
+.bow{position:absolute;left:30px;top:50%;transform:translateY(-50%);font-size:60px;z-index:5;user-select:none}
+.arrow{position:absolute;left:70px;top:50%;transform:translateY(-50%);font-size:40px;z-index:6;cursor:grab;user-select:none;transition:transform .1s}
+.arrow:active{cursor:grabbing}
+.arrow.fly{transition:left .5s cubic-bezier(.25,.46,.45,.94)}
+.balloon{position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:90px;animation:floatBalloon 2s ease-in-out infinite alternate;transition:transform .2s,opacity .2s;user-select:none}
+@keyframes floatBalloon{0%{transform:translateY(-60%)}100%{transform:translateY(-40%)}}
+.balloon.pop{transform:scale(2);opacity:0}
+
+/* Revealed Photo Card */
+.revealed-content{display:none;animation:popIn .6s cubic-bezier(.175,.885,.32,1.275) forwards;margin-top:10px;position:relative;z-index:10}
+@keyframes popIn{0%{transform:scale(0)}100%{transform:scale(1)}}
+.polaroid{background:#fff;padding:12px 12px 20px 12px;border-radius:8px;box-shadow:0 0 25px rgba(255,121,184,.6);transform:rotate(-2deg);margin:0 auto;max-width:280px;color:#333}
+.polaroid img{width:100%;height:220px;object-fit:cover;border-radius:4px;background:#f0f0f0;display:block}
+.polaroid-caption{font-family:'Courier New',Courier,monospace;font-weight:bold;margin-top:8px;font-size:16px;color:#d81b60}
+.instruction-text{font-size:18px;color:#ff8fc3;margin-bottom:10px;font-style:italic}
+</style>
+</head>
+<body>
+<div id="app">
+
+<audio id="bg-music" loop preload="auto">
+  <source src="https://files.catbox.moe/60rn86.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- Slide 1: Intro -->
+<section class="scene active">
+  <div class="content">
+    <div class="kicker">For You,</div>
+    <div class="name">Shreya</div>
+    <div class="big">I LOVE YOU</div>
+    <p class="line">More than words can ever say. ❤️</p>
+    <button class="btn start" onclick="begin()">▶ Start our little story</button>
+  </div>
+</section>
+
+<!-- Slide 2: Teddy -->
+<section class="scene">
+  <div class="content">
+    <div class="teddy">🧸❤️</div>
+    <div class="heartbeat">♥︎  ♥︎  ♥︎</div>
+    <p class="highlight">My heart beats for you.</p>
+    <p class="small">And yes… this teddy is carrying a little piece of my heart. 🥹</p>
+  </div>
+</section>
+
+<!-- Slide 3: Interactive Archery Game -->
+<section class="scene">
+  <div class="content">
+    <div id="instruction" class="instruction-text">🏹 Pull the arrow back and release to shoot the heart balloon! 💖</div>
+    <div class="archery-container" id="archery-box">
+      <div class="bow">🏹</div>
+      <div id="arrow" class="arrow">➼</div>
+      <div id="balloon" class="balloon">🎈❤️</div>
+      
+      <!-- Photo Container -->
+      <div id="revealed-content" class="revealed-content">
+        <div class="polaroid">
+          <img id="us-photo" src="https://cdn.phototourl.com/free/2026-08-28-0427b9e9-9186-4c3d-8010-e5a985e8fe9b.jpg" alt="Ayush & Shreya">
+          <div class="polaroid-caption">I LOVE YOU, SHREYA! ❤️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 4: Love Letter Card -->
+<section class="scene">
+  <div class="content">
+    <div class="card">
+      <h2>Shreya, this is what my heart wants to say… 💌</h2>
+      <p>• You are the best thing that has ever happened to me.</p>
+      <p>• You complete me.</p>
+      <p>• I am glad that God sent you to me.</p>
+      <p>• I am never letting you go — never, ever, and ever… ❤️</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 5: Reasons Why I Love You -->
+<section class="scene">
+  <div class="content">
+    <div class="highlight">A Few Reasons Why I Love You ✨</div>
+    <div class="reasons-grid">
+      <div class="reason-box">😊 Your beautiful smile that brightens up my worst days</div>
+      <div class="reason-box">💖 The kindness & care you shower upon me</div>
+      <div class="reason-box">🌟 How comfortable and complete I feel around you</div>
+      <div class="reason-box">👑 Simply because you are YOU!</div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 6: My Promises To You -->
+<section class="scene">
+  <div class="content">
+    <div class="card">
+      <h2>My Promises to You, Shreya 🤝💖</h2>
+      <p>• To listen to you even when you say nothing.</p>
+      <p>• To wipe your tears and be your solid support.</p>
+      <p>• To love you more with every single passing day.</p>
+      <p>• To stand by you through every storm and sunset.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7: My Safe Place -->
+<section class="scene">
+  <div class="content">
+    <div class="quote">“In a world full of noise, you are my peace.” 🌙</div>
+    <p class="highlight" style="margin-top:20px;">You are my home, Shreya.</p>
+  </div>
+</section>
+
+<!-- Slide 8: Fill in the Blank -->
+<section class="scene">
+  <div class="content">
+    <div class="kiss">💋</div>
+    <p class="quote">“I am waiting, and I will wait until the day you fill in this blank…”</p>
+    <p class="highlight">“I love you ____ AYUSH”</p>
+    <p class="line">(Not as a friend.) ❤️</p>
+  </div>
+</section>
+
+<!-- Slide 9: Forever & Always -->
+<section class="scene">
+  <div class="content">
+    <div class="highlight">You will always be<br>my always.</div>
+    <div class="infinity">∞</div>
+    <p class="line">No matter what happens,<br>no matter where life takes us,<br>my heart will always belong to you.</p>
+    <p class="highlight">Forever & Always, Yours — Ayush ❤️</p>
+  </div>
+</section>
+
+<!-- Slide 10: Final Proposal -->
+<section class="scene">
+  <div class="content">
+    <div class="teddy">🧸🌅</div>
+    <div class="big" style="font-size:clamp(42px,9vw,95px)">FOREVER?</div>
+    <p class="line">Will you be mine forever, Shreya?</p>
+    <p class="highlight">I LOVE YOU, SHREYA ❤️</p>
+    <p class="small">Close your eyes, feel my love… and smile. ✨</p>
+  </div>
+</section>
+
+<div id="progress"><div id="bar"></div></div>
+<button id="music" class="btn" onclick="toggleSong()">🔊 Music: On</button>
+
+<!-- Centered Pause Control Button at the Bottom -->
+<div id="controls">
+  <button id="pause-btn" class="btn" onclick="togglePause()">⏸ Pause</button>
+</div>
+
+</div>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+let i=0, started=false, timer=null, isPaused=false;
+const duration=12000; 
+const audio = document.getElementById('bg-music');
+
+function show(n){
+  if(n >= scenes.length) return; // Keeps the final proposal slide without looping back
+  i = n;
+  scenes.forEach((s,k)=>s.classList.toggle('active', k===i));
+  document.getElementById('bar').style.width=((i)/(scenes.length-1))*100+'%';
+}
+
+function startTimer(){
+  clearTimeout(timer);
+  if(started && i < scenes.length - 1 && !isPaused) {
+    timer = setTimeout(() => {
+      show(i + 1);
+      startTimer();
+    }, duration);
+  }
+}
+
+function begin(){
+  started=true;
+  audio.play().catch(e => console.log("Audio play blocked by browser:", e));
+  show(1); 
+  startTimer();
+}
+
+function togglePause(){
+  if(!started) return;
+  isPaused = !isPaused;
+  const pauseBtn = document.getElementById('pause-btn');
+  if(isPaused){
+    clearTimeout(timer);
+    pauseBtn.textContent = '▶ Resume';
+  } else {
+    pauseBtn.textContent = '⏸ Pause';
+    startTimer();
+  }
+}
+
+function toggleSong(){
+  if (audio.paused) {
+    audio.play();
+    document.getElementById('music').textContent = '🔊 Music: On';
+  } else {
+    audio.pause();
+    document.getElementById('music').textContent = '🔇 Music: Off';
+  }
+}
+
+function heart(){
+  const h=document.createElement('span');h.className='heart';
+  h.textContent=['♥','♡','❤','💗'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*25)+'px';
+  h.style.animationDuration=(5+Math.random()*7)+'s';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),13000);
+}
+setInterval(heart,420);
+
+/* Drag & Shoot Arrow Controls */
+const arrow = document.getElementById('arrow');
+const balloon = document.getElementById('balloon');
+const revealedContent = document.getElementById('revealed-content');
+const instruction = document.getElementById('instruction');
+let isDragging = false;
+let startX = 0;
+let shot = false;
+
+arrow.addEventListener('mousedown', startDrag);
+arrow.addEventListener('touchstart', startDrag);
+
+window.addEventListener('mousemove', drag);
+window.addEventListener('touchmove', drag);
+
+window.addEventListener('mouseup', endDrag);
+window.addEventListener('touchend', endDrag);
+
+function startDrag(e){
+  if(shot) return;
+  isDragging = true;
+  startX = e.clientX || e.touches[0].clientX;
+}
+
+function drag(e){
+  if(!isDragging || shot) return;
+  let currentX = e.clientX || e.touches[0].clientX;
+  let pullBack = Math.max(0, startX - currentX);
+  if(pullBack > 80) pullBack = 80;
+  arrow.style.transform = `translate(${-pullBack}px, -50%)`;
+}
+
+function endDrag(e){
+  if(!isDragging || shot) return;
+  isDragging = false;
+  shot = true;
+  
+  arrow.classList.add('fly');
+  arrow.style.transform = 'translate(0, -50%)';
+  arrow.style.left = 'calc(100% - 130px)';
+
+  setTimeout(() => {
+    balloon.classList.add('pop');
+    setTimeout(() => {
+      balloon.style.display = 'none';
+      arrow.style.display = 'none';
+      instruction.textContent = "✨ Surprise Revealed! ✨";
+      revealedContent.style.display = 'block';
+      for(let k=0; k<20; k++) heart();
+    }, 200);
+  }, 450);
+}
+</script>
+</body>
+</html>
